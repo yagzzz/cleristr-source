@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS admin_mfa_sessions (
+  session_id TEXT PRIMARY KEY NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,
+  verified_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS admin_totp_state (
+  user_id TEXT PRIMARY KEY NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  last_epoch INTEGER NOT NULL
+);

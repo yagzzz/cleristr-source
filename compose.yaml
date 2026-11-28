@@ -1,0 +1,18 @@
+services:
+  cleristr:
+    build: .
+    init: true
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      APP_URL: http://localhost:3000
+      DATABASE_URL: file:/app/data/cleris.db
+      NEXT_TELEMETRY_DISABLED: "1"
+      ADMIN_TOTP_KEY: ${ADMIN_TOTP_KEY:-}
+      ADMIN_REQUIRE_TOTP: ${ADMIN_REQUIRE_TOTP:-false}
+    volumes:
+      - cleristr-dev-data:/app/data
+    command: ["sh", "-ec", "node --import tsx scripts/migrate.ts && npm run dev -- --hostname 0.0.0.0"]
+
+volumes:
+  cleristr-dev-data:
